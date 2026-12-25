@@ -7,6 +7,7 @@ import { renderGuideView } from "./guide.js";
 import { ICONS } from "./icons.js";
 import { createCloudSync } from "./firebase-sync.js";
 import { createCloudModal } from "./cloud-modal.js";
+import { soundEngine } from "./sound.js";
 import {
   loadState,
   saveState,
@@ -139,6 +140,67 @@ applyTheme(localStorage.getItem(THEME_KEY) || "light", true);
 themeToggleBtn.addEventListener("click", () => {
   const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
   applyTheme(next);
+  soundEngine.playSoftTap();
+});
+
+// Lo-Fi Garden Sound & Greenhouse Ambience Popover
+const soundMenuWrap = document.getElementById("sound-menu-wrap");
+const soundMenuBtn = document.getElementById("sound-menu-btn");
+const soundPopover = document.getElementById("sound-popover");
+const sfxToggleEl = document.getElementById("sfx-toggle");
+const ambienceToggleEl = document.getElementById("ambience-toggle");
+const soundVolumeEl = document.getElementById("sound-volume");
+
+function syncSoundMenuUI() {
+  const p = soundEngine.getPrefs();
+  const anyActive = p.sfxEnabled || p.ambienceEnabled;
+  soundMenuBtn.innerHTML = anyActive ? ICONS.soundOn : ICONS.soundOff;
+  soundMenuBtn.classList.toggle("ambience-on", p.ambienceEnabled);
+  sfxToggleEl.checked = p.sfxEnabled;
+  ambienceToggleEl.checked = p.ambienceEnabled;
+  soundVolumeEl.value = String(p.volume);
+}
+syncSoundMenuUI();
+
+soundMenuBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  const willOpen = soundPopover.hidden;
+  soundPopover.hidden = !willOpen;
+  soundMenuBtn.setAttribute("aria-expanded", String(willOpen));
+  soundEngine.playSoftTap();
+});
+
+document.addEventListener("click", (e) => {
+  if (!soundPopover.hidden && !soundMenuWrap.contains(e.target)) {
+    soundPopover.hidden = true;
+    soundMenuBtn.setAttribute("aria-expanded", "false");
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !soundPopover.hidden) {
+    soundPopover.hidden = true;
+    soundMenuBtn.setAttribute("aria-expanded", "false");
+  }
+});
+
+sfxToggleEl.addEventListener("change", () => {
+  soundEngine.setSfxEnabled(sfxToggleEl.checked);
+  syncSoundMenuUI();
+});
+
+ambienceToggleEl.addEventListener("change", () => {
+  soundEngine.setAmbienceEnabled(ambienceToggleEl.checked);
+  syncSoundMenuUI();
+  showToast(
+    ambienceToggleEl.checked
+      ? "🌧️ Greenhouse Lo-Fi Rain & Rhodes ambience on"
+      : "Lo-Fi ambience paused"
+  );
+});
+
+soundVolumeEl.addEventListener("input", () => {
+  soundEngine.setVolume(soundVolumeEl.value);
 });
 
 let toastTimer = null;
@@ -262,6 +324,7 @@ function renderSidebarNav() {
 
   curriculumNavEl.querySelectorAll("[data-topic-idx]").forEach((btn) => {
     btn.addEventListener("click", () => {
+      soundEngine.playSoftTap();
       viewMode = "topic";
       activeTopicIndex = Number(btn.dataset.topicIdx);
       activeStage = "concept";
@@ -272,6 +335,7 @@ function renderSidebarNav() {
 
   curriculumNavEl.querySelectorAll("[data-super-idx]").forEach((btn) => {
     btn.addEventListener("click", () => {
+      soundEngine.playSoftTap();
       viewMode = "super";
       activeSuperIndex = Number(btn.dataset.superIdx);
       sidebarEl.classList.remove("open");
@@ -341,6 +405,7 @@ function renderTopbar() {
 
   stageTabsEl.querySelectorAll("[data-stage]").forEach((btn) => {
     btn.addEventListener("click", () => {
+      soundEngine.playSoftTap();
       activeStage = btn.dataset.stage === "concept" ? "concept" : Number(btn.dataset.stage);
       renderAll();
     });
@@ -550,6 +615,7 @@ function renderConceptView(topic) {
       }
 
       saveState(state, { immediateCloud: true });
+      soundEngine.playNoteSave();
       renderNotesCard();
     });
   }
@@ -766,6 +832,7 @@ function renderChallengeView(topic, challengeIndex) {
       revealBtn.addEventListener("click", () => {
         record.hintsRevealed = Math.min(challenge.hints.length, revealed + 1);
         saveState(state);
+        soundEngine.playHint();
         renderHints();
       });
     }
@@ -842,6 +909,7 @@ function renderChallengeView(topic, challengeIndex) {
       renderTopbar();
 
       const isEvergreen = state.challenges[challenge.id].status === "gold";
+      soundEngine.playSuccess(isEvergreen);
       showToast(
         isEvergreen
           ? "🌲 Evergreen Mastery! Solved with zero hints!"
@@ -880,6 +948,7 @@ function renderChallengeView(topic, challengeIndex) {
         });
       }
     } else {
+      soundEngine.playFail();
       celebrationSlotEl.innerHTML = `
         <div class="reaction-banner debug-mood">
           <img class="reaction-gif" src="/assets/gifs/debug-frog.gif" alt="Debugging Frog" />

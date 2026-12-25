@@ -2,6 +2,7 @@ import { mountCodeEditor } from "./editor.js";
 import { runChallengeInIframe } from "./runner.js";
 import { markChallengeSolved, saveState } from "./storage.js";
 import { ICONS } from "./icons.js";
+import { soundEngine } from "./sound.js";
 
 function escapeHtml(str) {
   return str
@@ -187,6 +188,7 @@ export function renderArenaView({
         }
         saveState(state, { immediateCloud: true });
         onProgressUpdated();
+        soundEngine.playSuccess(true);
         showToast("🌲 Pure Evergreen muscle memory! Streak increased!");
         reactionSlot.innerHTML = `
           <div class="reaction-banner">
@@ -205,6 +207,7 @@ export function renderArenaView({
           render();
         });
       } else {
+        soundEngine.playFail();
         const quip = ARENA_FAIL_QUIPS[Math.floor(Math.random() * ARENA_FAIL_QUIPS.length)];
         reactionSlot.innerHTML = `
           <div class="reaction-banner debug-mood">

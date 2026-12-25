@@ -74,6 +74,27 @@
           <div class="topbar-right">
             <div class="mastery-chip" id="current-mastery-chip">Seedling</div>
             <button class="cloud-pill-btn" id="cloud-status-btn" type="button" title="Firebase Cloud Sync">☁️ Local Mode</button>
+            <div class="sound-menu-wrap" id="sound-menu-wrap">
+              <button class="icon-btn sound-toggle-btn" id="sound-menu-btn" type="button" title="Lo-Fi Sounds &amp; Ambience" aria-label="Lo-Fi Sounds &amp; Ambience" aria-expanded="false"></button>
+              <div class="sound-popover" id="sound-popover" hidden>
+                <div class="sound-pop-head">
+                  <strong>🎧 Lo-Fi Garden Audio</strong>
+                  <span>Calm Web Audio synth</span>
+                </div>
+                <label class="sound-row">
+                  <span>Soft UI Chimes</span>
+                  <input type="checkbox" id="sfx-toggle" checked />
+                </label>
+                <label class="sound-row">
+                  <span>🌧️ Greenhouse Lo-Fi Rain</span>
+                  <input type="checkbox" id="ambience-toggle" />
+                </label>
+                <label class="sound-vol-row">
+                  <span>Volume</span>
+                  <input type="range" id="sound-volume" min="0" max="1" step="0.05" value="0.45" />
+                </label>
+              </div>
+            </div>
             <button class="icon-btn theme-toggle-btn" id="theme-toggle-btn" type="button" title="Toggle Daylight / Forest Night" aria-label="Toggle Theme"></button>
           </div>
         </header>
