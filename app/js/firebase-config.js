@@ -9,12 +9,12 @@
  * pinned to your exact OWNER_UID!
  */
 export const FIREBASE_CONFIG = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: "",
+  apiKey: "AIzaSyAtkoLjJa-Qpn9cllOLUGSdmDC4BzgiO-w",
+  authDomain: "loopcraft-garden.firebaseapp.com",
+  projectId: "loopcraft-garden",
+  storageBucket: "loopcraft-garden.firebasestorage.app",
+  messagingSenderId: "29975056492",
+  appId: "1:29975056492:web:2a9dbc77e91e1474488849",
 };
 
 /**
