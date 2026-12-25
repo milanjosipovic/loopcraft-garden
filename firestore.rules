@@ -12,7 +12,7 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function isOwner() {
       return request.auth != null
-        && request.auth.uid == "REPLACE_WITH_YOUR_FIREBASE_UID";
+        && request.auth.uid == "oNEXT18UoRNPZ77Ga4YtmluDq0L2";
     }
 
     // Stores the owner's full LoopCraft Garden state (progress, drafts, streaks, checklists, personal notes)

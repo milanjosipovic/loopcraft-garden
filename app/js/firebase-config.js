@@ -22,7 +22,7 @@ export const FIREBASE_CONFIG = {
  * Paste your Firebase Auth User UID (and optionally your email) after signing in once.
  * Tip: Sign in via the "Cloud Sync" modal in the app to copy your exact UID in one click!
  */
-export const OWNER_UID = "";
+export const OWNER_UID = "oNEXT18UoRNPZ77Ga4YtmluDq0L2";
 export const OWNER_EMAIL = "";
 
 /**
