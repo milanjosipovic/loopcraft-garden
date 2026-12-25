@@ -1,0 +1,281 @@
+/* ==========================================================================
+   Warm Parchment Code Editor & Output Dock (Digital Garden Theme)
+   ========================================================================== */
+
+.editor-pane {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--bg-subtle);
+}
+
+.editor-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px;
+  background: var(--bg-sidebar);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.file-tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.file-tab {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.file-tab:hover {
+  color: var(--text-main);
+  background: var(--bg-panel);
+}
+
+.file-tab.active {
+  background: var(--bg-panel);
+  border-color: var(--border-strong);
+  color: var(--evergreen-fg);
+  font-weight: 700;
+}
+
+.file-tab .readonly-pill {
+  font-size: 9.5px;
+  margin-left: 5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--chip-bg);
+  color: var(--text-muted);
+}
+
+.editor-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.editor-split {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.code-surface-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 220px;
+  display: flex;
+  background: #f5f1e8;
+  overflow: hidden;
+}
+
+:root[data-theme="dark"] .code-surface-wrap {
+  background: #121915;
+}
+
+.line-numbers {
+  width: 46px;
+  padding: 14px 10px 14px 0;
+  background: #ede8dc;
+  border-right: 1px solid var(--border);
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.65;
+  white-space: pre;
+  color: #969083;
+  user-select: none;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+:root[data-theme="dark"] .line-numbers {
+  background: #161f1a;
+  color: #627368;
+}
+
+.editor-stack {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.editor-highlight,
+.editor-textarea {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 14px 16px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.65;
+  tab-size: 2;
+  white-space: pre;
+  overflow: auto;
+  border: none;
+  outline: none;
+  width: 100%;
+  height: 100%;
+}
+
+.editor-highlight {
+  pointer-events: none;
+  color: #2b332d;
+  background: transparent;
+}
+
+:root[data-theme="dark"] .editor-highlight {
+  color: #e4ece6;
+}
+
+.editor-textarea {
+  background: transparent;
+  color: transparent;
+  caret-color: #2f5e45;
+  resize: none;
+  -webkit-text-fill-color: transparent;
+}
+
+:root[data-theme="dark"] .editor-textarea {
+  caret-color: #8ce0ae;
+}
+
+.editor-textarea::selection {
+  background: rgba(61, 95, 76, 0.22);
+}
+
+.readonly-viewer {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 14px 16px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.65;
+  overflow: auto;
+  color: var(--text-body);
+  background: #f5f1e8;
+  white-space: pre;
+}
+
+:root[data-theme="dark"] .readonly-viewer {
+  background: #121915;
+}
+
+/* Warm Botanical Light Syntax Tokens (Matches JavaScript Journal Screenshot) */
+.tok-kw { color: #8c3c6b; font-weight: 600; }
+.tok-fn { color: #246864; font-weight: 600; }
+.tok-str { color: #3d7545; }
+.tok-num { color: #b85d2b; }
+.tok-com { color: #8d877a; font-style: italic; }
+.tok-op { color: #6e736c; }
+.tok-bool { color: #9c4f2b; font-weight: 600; }
+
+/* Calm Forest Night Syntax Tokens */
+:root[data-theme="dark"] .tok-kw { color: #d69bc2; }
+:root[data-theme="dark"] .tok-fn { color: #7cc9bd; }
+:root[data-theme="dark"] .tok-str { color: #93d49b; }
+:root[data-theme="dark"] .tok-num { color: #e8a87c; }
+:root[data-theme="dark"] .tok-com { color: #74857a; }
+:root[data-theme="dark"] .tok-bool { color: #e69d94; }
+
+/* Bottom Output Area (Live DOM Preview + Console) */
+.output-dock {
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  height: 44%;
+  min-height: 200px;
+  background: var(--bg-panel);
+}
+
+.output-dock.console-only {
+  height: 30%;
+  min-height: 140px;
+}
+
+.output-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-sidebar);
+}
+
+.output-tab-group {
+  display: flex;
+  gap: 6px;
+}
+
+.output-tab {
+  padding: 4px 11px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.output-tab.active {
+  background: var(--bg-panel);
+  border-color: var(--border-strong);
+  color: var(--evergreen-fg);
+}
+
+.output-content {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+.preview-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: #faf8f3;
+  display: block;
+}
+
+.console-panel {
+  height: 100%;
+  overflow-y: auto;
+  padding: 10px 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: #f5f1e8;
+}
+
+:root[data-theme="dark"] .console-panel {
+  background: #121915;
+}
+
+.console-line {
+  padding: 3px 0;
+  border-bottom: 1px solid var(--border);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.console-line.log { color: var(--text-main); }
+.console-line.warn { color: var(--budding-fg); }
+.console-line.error { color: var(--danger-fg); }
+.console-line.system { color: var(--text-dim); font-style: italic; }
+
+.shortcut-hint {
+  font-size: 11px;
+  color: var(--text-dim);
+}

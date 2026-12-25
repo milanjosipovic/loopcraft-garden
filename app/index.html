@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LoopCraft Garden — Calm Digital Garden for JavaScript Mastery</title>
+    <link rel="stylesheet" href="/styles/main.css" />
+    <link rel="stylesheet" href="/styles/editor.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-mark" id="brand-mark"></div>
+          <div>
+            <h1>LoopCraft Garden</h1>
+            <p class="brand-sub">A calm digital garden for Scrimba practice</p>
+          </div>
+        </div>
+
+        <div class="module-selector">
+          <label for="module-select">Active Garden Bed</label>
+          <select id="module-select" aria-label="Active Module"></select>
+        </div>
+
+        <div class="stats-bar" id="stats-bar">
+          <div class="stat-pill evergreen-stat" title="Evergreen (0 Hints)">
+            <span class="stat-value" id="stat-gold">0</span>
+            <span class="stat-label">🌲 Evergreen</span>
+          </div>
+          <div class="stat-pill budding-stat" title="Total Cultivated">
+            <span class="stat-value" id="stat-solved">0/45</span>
+            <span class="stat-label">🌿 Tended</span>
+          </div>
+          <div class="stat-pill streak-stat" title="Arena Streak">
+            <span class="stat-value" id="stat-streak">0</span>
+            <span class="stat-label">🌱 Streak</span>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="overall-progress"></div>
+        </div>
+
+        <div class="sidebar-actions">
+          <button class="nav-guide-btn" id="open-guide-btn" type="button">
+            <span class="btn-icon" id="guide-btn-icon"></span>
+            <span>How We Train Together</span>
+          </button>
+          <button class="nav-special-btn" id="open-arena-btn" type="button">
+            <span class="btn-icon" id="arena-btn-icon"></span>
+            <span>Muscle Memory Arena</span>
+          </button>
+        </div>
+
+        <nav class="curriculum-nav" id="curriculum-nav" aria-label="Curriculum"></nav>
+
+        <div class="sidebar-footer">
+          <button class="ghost-btn small" id="export-progress-btn" type="button">Garden Data ↓</button>
+          <button class="ghost-btn small" id="reset-all-btn" type="button">Reset Garden</button>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="main-area" id="main-area">
+        <!-- Top Header -->
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle Menu">☰</button>
+            <div class="breadcrumb" id="breadcrumb">How We Train Together</div>
+          </div>
+          <div class="topbar-tabs" id="stage-tabs" role="tablist"></div>
+          <div class="topbar-right">
+            <div class="mastery-chip" id="current-mastery-chip">Seedling</div>
+            <button class="cloud-pill-btn" id="cloud-status-btn" type="button" title="Firebase Cloud Sync">☁️ Local Mode</button>
+            <button class="icon-btn theme-toggle-btn" id="theme-toggle-btn" type="button" title="Toggle Daylight / Forest Night" aria-label="Toggle Theme"></button>
+          </div>
+        </header>
+
+        <!-- Dynamic View Container -->
+        <div class="workspace-body" id="workspace-body"></div>
+      </main>
+    </div>
+
+    <!-- Owner Firebase Cloud Sync Modal -->
+    <div class="cloud-modal-backdrop" id="cloud-modal" aria-hidden="true"></div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>

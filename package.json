@@ -1,0 +1,11 @@
+{
+  "name": "loopcraft-studio",
+  "version": "1.0.0",
+  "description": "Scrimba-style JavaScript Methods & Loops training platform with progressive drills, live DOM challenges, and standalone Super Challenges",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "build": "node scripts/build-dist.mjs",
+    "verify": "node scripts/verify-curriculum.mjs"
+  }
+}

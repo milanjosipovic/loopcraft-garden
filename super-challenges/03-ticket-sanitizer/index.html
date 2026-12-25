@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Super Challenge 3 — Support Ticket Sanitizer</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <p class="eyebrow">Super Challenge 3 • Topics 13–15 + All Combined</p>
+      <h1>🛡️ Support Ticket Search & PII Sanitizer</h1>
+      <p class="subtitle">Master .find(), .some(), .every(), .sort(), .slice(), .replaceAll(), and new RegExp()</p>
+    </header>
+
+    <main class="container">
+      <section class="health-grid">
+        <div class="panel">
+          <h2>SLA Health Check</h2>
+          <div id="sla-health" class="sla-health">Pending JS implementation...</div>
+        </div>
+        <div class="panel">
+          <h2>Top 3 Oldest Tickets</h2>
+          <ol id="oldest-top3" class="oldest-list"></ol>
+        </div>
+      </section>
+
+      <section class="controls-bar">
+        <input id="search-input" type="text" placeholder="Search tickets (e.g. token, login, API)..." />
+        <label class="toggle">
+          <input id="case-toggle" type="checkbox" />
+          Match Case
+        </label>
+        <label class="toggle redact">
+          <input id="redact-toggle" type="checkbox" checked />
+          Redact Emails & Secrets
+        </label>
+      </section>
+
+      <section id="ticket-list" class="ticket-list"></section>
+    </main>
+
+    <script type="module" src="index.js"></script>
+  </body>
+</html>

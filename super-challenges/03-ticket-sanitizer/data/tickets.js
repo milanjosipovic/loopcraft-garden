@@ -1,0 +1,42 @@
+export const ticketsArr = [
+  {
+    id: "TKT-104",
+    subject: "Login API returning 401 token error",
+    body: "Customer alice.dev@example.com cannot log in. INTERNAL debug log showed expired SECRET token.",
+    priority: "urgent",
+    ageHours: 14,
+    assignee: "Samira",
+  },
+  {
+    id: "TKT-108",
+    subject: "Billing receipt PDF missing VAT",
+    body: "Please resend invoice to finance@acme-corp.org. Note: INTERNAL billing sync delayed.",
+    priority: "normal",
+    ageHours: 29,
+    assignee: null,
+  },
+  {
+    id: "TKT-112",
+    subject: "Webhook retry loop timeout",
+    body: "API webhook retries fail for ops@cloudmail.io when SECRET header rotates.",
+    priority: "high",
+    ageHours: 6,
+    assignee: "Devon",
+  },
+  {
+    id: "TKT-115",
+    subject: "Dark mode contrast on Login modal",
+    body: "Reported by maria.k@designhub.net — button text is faint on Login modal.",
+    priority: "normal",
+    ageHours: 42,
+    assignee: null,
+  },
+  {
+    id: "TKT-119",
+    subject: "Export CSV drops unicode characters",
+    body: "User support@nordic.se noticed broken accents. Marked INTERNAL review needed.",
+    priority: "high",
+    ageHours: 19,
+    assignee: "Liam",
+  },
+];

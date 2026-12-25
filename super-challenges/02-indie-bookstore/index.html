@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Super Challenge 2 — Indie Bookstore</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <p class="eyebrow">Super Challenge 2 • Topics 8–12</p>
+      <h1>📚 PageTurn Indie Bookstore</h1>
+      <p class="subtitle">Master .filter() with Objects, .reduce() totals & grouping, and break/continue</p>
+    </header>
+
+    <main class="layout">
+      <section class="catalog-col">
+        <div class="toolbar">
+          <select id="genre-select" aria-label="Filter by genre">
+            <option value="all">All Genres</option>
+            <option value="coding">Coding</option>
+            <option value="sci-fi">Sci-Fi</option>
+            <option value="design">Design</option>
+          </select>
+          <label class="checkbox-label">
+            <input id="in-stock-only" type="checkbox" />
+            In Stock Only
+          </label>
+          <button id="bundle-btn" class="bundle-btn" type="button">🎁 Auto-Fill $40 Gift Bundle</button>
+        </div>
+
+        <div id="bundle-result" class="bundle-result hidden"></div>
+        <div id="book-grid" class="book-grid"></div>
+      </section>
+
+      <aside class="cart-col">
+        <div class="cart-card">
+          <div class="cart-head">
+            <h2>Your Cart</h2>
+            <span id="cart-count" class="cart-count">0 books</span>
+          </div>
+          <div id="cart-items" class="cart-items">
+            <p class="empty-msg">Your cart is empty.</p>
+          </div>
+          <div id="genre-breakdown" class="breakdown">No genres selected yet</div>
+          <div class="cart-foot">
+            <span>Subtotal</span>
+            <strong id="cart-total">$0.00</strong>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <script type="module" src="index.js"></script>
+  </body>
+</html>
